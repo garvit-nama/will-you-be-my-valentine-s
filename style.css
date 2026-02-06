@@ -1,0 +1,232 @@
+:root {
+    --primary-pink: #ff8fa3;
+    --dark-pink: #ff4d6d;
+    --light-pink: #fff0f3;
+    --text-color: #590d22;
+    --accent-color: #c9184a;
+    --bg-gradient: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+    --font-main: 'Outfit', sans-serif;
+    --font-heading: 'Pacifico', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--bg-gradient);
+    height: 100vh;
+    overflow: hidden;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+}
+
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Screens */
+.screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -40%);
+    /* Slide up slightly when hidden */
+    z-index: -1;
+}
+
+.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+/* Typography */
+.main-title {
+    font-size: 3rem;
+    font-family: var(--font-heading);
+    color: var(--accent-color);
+    margin-bottom: 20px;
+    line-height: 1.2;
+    text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.5);
+}
+
+.success-title {
+    font-size: 2.5rem;
+    font-family: var(--font-heading);
+    color: var(--dark-pink);
+    margin-bottom: 20px;
+}
+
+.love-note {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--text-color);
+    background: rgba(255, 255, 255, 0.6);
+    padding: 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 15px rgba(201, 24, 74, 0.1);
+    margin-top: 20px;
+    font-weight: 500;
+}
+
+/* Images */
+.cute-img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(255, 77, 109, 0.15);
+    border: 4px solid white;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+    min-height: 80px;
+    /* Space for growing button */
+    position: relative;
+}
+
+.btn {
+    padding: 12px 32px;
+    font-size: 1.2rem;
+    font-family: var(--font-main);
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+}
+
+.yes-btn {
+    background: var(--dark-pink);
+    color: white;
+}
+
+.yes-btn:hover {
+    background: var(--accent-color);
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(201, 24, 74, 0.3);
+}
+
+.no-btn {
+    background: white;
+    color: var(--dark-pink);
+    position: absolute;
+    /* Allows free movement */
+}
+
+/* Music Toggle */
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.5);
+    border: none;
+    font-size: 1.5rem;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    transition: transform 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.music-btn:hover {
+    transform: scale(1.1) rotate(10deg);
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* Floating Messages */
+.floating-msg {
+    position: absolute;
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 0.9rem;
+    pointer-events: none;
+    animation: floatUp 1.5s forwards;
+    white-space: nowrap;
+    text-shadow: 1px 1px 0 white;
+    z-index: 100;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+        transform: translateY(-10px) scale(1.1);
+    }
+
+    100% {
+        transform: translateY(-50px) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Heart Particles Background */
+.heart {
+    position: absolute;
+    top: -10vh;
+    color: var(--primary-pink);
+    opacity: 0.8;
+    z-index: 0;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 2.2rem;
+    }
+
+    .cute-img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .btn {
+        padding: 10px 24px;
+        font-size: 1rem;
+    }
+}

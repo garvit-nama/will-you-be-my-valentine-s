@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine? 💖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Pacifico&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Background Elements -->
+        <div id="heart-bg"></div>
+
+        <!-- Music Toggle -->
+        <button id="music-toggle" class="music-btn" aria-label="Toggle Music">
+            🎵
+        </button>
+
+        <!-- Landing Section -->
+        <section id="landing" class="screen active">
+            <h1 class="main-title">Will you be my<br>Valentine? 💕</h1>
+
+            <div class="illustration">
+                <!-- User's photo -->
+                <img src="IMG_20250126_163028393_AE.jpg" alt="Us" class="cute-img">
+            </div>
+
+            <div class="buttons">
+                <button id="yes-btn" class="btn yes-btn">YES 💘</button>
+                <button id="no-btn" class="btn no-btn">NO 🙈</button>
+            </div>
+
+            <div id="message-container"></div>
+        </section>
+
+        <!-- Success Section -->
+        <section id="success" class="screen hidden">
+            <h1 class="success-title">She said YESSSS 💖</h1>
+
+            <div class="illustration">
+                <img src="IMG_20250126_163028393_AE.jpg" alt="Us" class="cute-img">
+            </div>
+
+            <p class="love-note">
+                Out of all the people in this world,<br>
+                my heart picked you without hesitation.<br>
+                Thank you for being my favorite person,<br>
+                my peace, and my chaos.<br>
+                Happy Valentine’s Day ❤️
+            </p>
+        </section>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop autoplay>
+        <source src="pagal-shayar-1_hlbmPXfc.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
